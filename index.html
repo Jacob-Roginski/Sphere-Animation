@@ -596,9 +596,9 @@
             </section>
 
             <div class="impact" id="impact">
-              <div class="impact-top"><strong>Your Michigan impact</strong><span id="impact-count">0 potential reach</span></div>
+              <div class="impact-top"><strong>Your Michigan impact</strong><span id="impact-count">0 modeled neighbors</span></div>
               <div class="progress-track" role="progressbar" aria-label="Michigan community support goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12"><div class="progress-fill" id="progress-fill"></div></div>
-              <div class="impact-caption"><span><span id="impact-pledges">0</span> support paths started</span><span>of 100 to light the map</span></div>
+              <div class="impact-caption"><span id="impact-pledges">0 support paths started</span><span>of 100 to light the map</span></div>
               <p class="success-note" id="success-note" role="status">You showed up for <span id="success-need">your community</span>. Your first step is part of something bigger.</p>
             </div>
           </div>
@@ -733,8 +733,8 @@
         const progress = Math.min(12 + supportCount * 8, 100);
         $("#progress-fill").style.width = `${progress}%`;
         $("#impact").querySelector('[role="progressbar"]').setAttribute("aria-valuenow", progress);
-        $("#impact-pledges").textContent = supportCount;
-        $("#impact-count").textContent = `${neighborsSupported.toLocaleString()} potential reach`;
+        $("#impact-pledges").textContent = supportCount === 1 ? "1 support path started" : `${supportCount} support paths started`;
+        $("#impact-count").textContent = `${neighborsSupported.toLocaleString()} modeled neighbors`;
         $("#nav-impact").textContent = `· ${supportCount}`;
         if (supportCount > 0) $("#success-note").classList.add("visible");
       }
@@ -774,7 +774,7 @@
         updateImpact();
         renderNeeds();
         $("#support-panel").classList.remove("open");
-        showToast(`Your ${selectedSupport.toLowerCase()} path for ${need.category.toLowerCase()} is on the map.`);
+        showToast(`${selectedSupport} selected for ${need.category.toLowerCase()}. Your support path is on the map.`);
       });
 
       renderNeeds();
