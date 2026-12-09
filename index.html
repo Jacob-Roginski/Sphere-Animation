@@ -3,20 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#071311">
-    <title>Goodworks — Find where you can help</title>
+    <meta name="theme-color" content="#141714">
+    <title>Goodworks — Michigan Community Globe</title>
     <style>
       :root {
         color-scheme: dark;
-        --ink: #f2f5ee;
-        --muted: #9daaa2;
-        --faint: #718078;
-        --page: #071311;
-        --panel: #101d19;
-        --line: rgba(235, 246, 234, .12);
-        --lime: #c8f36a;
-        --mint: #78d6a5;
-        --orange: #ffad79;
+        --ink: #dedfd6;
+        --muted: #a3a69b;
+        --faint: #777d71;
+        --page: #141714;
+        --panel: #1b1f1b;
+        --line: #363b35;
+        --lime: #a5aa7d;
+        --mint: #8f9b87;
+        --orange: #aa8770;
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         font-synthesis: none;
         text-rendering: optimizeLegibility;
@@ -28,9 +28,7 @@
         min-width: 320px;
         min-height: 100vh;
         margin: 0;
-        background:
-          radial-gradient(ellipse at 12% 0%, rgba(39, 93, 67, .2), transparent 36rem),
-          var(--page);
+        background: var(--page);
         color: var(--ink);
       }
 
@@ -106,8 +104,7 @@
         overflow: hidden;
         border: 1px solid var(--line);
         border-radius: 14px;
-        background: linear-gradient(135deg, rgba(20, 39, 31, .75), rgba(11, 23, 20, .92));
-        box-shadow: 0 24px 80px rgba(0, 0, 0, .22);
+        background: var(--panel);
       }
 
       .visual {
@@ -115,62 +112,31 @@
         min-height: 510px;
         overflow: hidden;
         border-right: 1px solid var(--line);
-        background:
-          radial-gradient(ellipse at 51% 52%, rgba(25, 82, 59, .2), transparent 47%),
-          radial-gradient(circle at 50% 50%, rgba(185, 225, 148, .035) 1px, transparent 1.5px);
-        background-size: auto, 21px 21px;
+        background: #191d19;
       }
-      .visual:after {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        background: linear-gradient(180deg, rgba(7, 19, 17, .03) 35%, rgba(7, 19, 17, .82));
-        content: "";
-        pointer-events: none;
-      }
-      .visual-meta {
+      .globe-controls {
         position: absolute;
         z-index: 3;
-        top: 24px;
+        bottom: 76px;
         left: 26px;
         display: flex;
         align-items: center;
-        gap: 9px;
-        color: var(--muted);
-        font-size: 10px;
-        letter-spacing: .1em;
-        text-transform: uppercase;
+        gap: 7px;
       }
-      .live-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--lime);
-        box-shadow: 0 0 12px var(--lime);
-      }
-      .scene {
-        position: absolute;
-        inset: 32px 16px 76px;
+      .globe-control {
+        width: 30px;
+        height: 30px;
         display: grid;
         place-items: center;
-        opacity: 0;
-        transform: scale(.86);
-        transition: opacity .65s ease, transform .9s cubic-bezier(.2, .8, .2, 1);
-        pointer-events: none;
+        border: 1px solid #41463f;
+        border-radius: 50%;
+        background: #191d19;
+        color: var(--ink);
+        cursor: pointer;
+        font-size: 15px;
       }
-      .scene.active { opacity: 1; transform: scale(1); }
-      .scene svg { width: 100%; max-height: 400px; overflow: visible; }
-      .map-fill { fill: #122b23; stroke: #527762; stroke-width: 1.2; }
-      .map-line { fill: none; stroke: #315742; stroke-width: 1; }
-      .map-glow { fill: #c8f36a; filter: drop-shadow(0 0 8px #c8f36a); }
-      .city-glow { fill: #9af4c3; filter: drop-shadow(0 0 7px #78d6a5); }
-      .map-label {
-        fill: #e7f2e8;
-        font-family: inherit;
-        font-size: 10px;
-        letter-spacing: 1.5px;
-      }
-      .map-small { fill: #94a99a; font-family: inherit; font-size: 7px; letter-spacing: 1px; }
+      .globe-control:hover { border-color: var(--lime); color: var(--lime); }
+      .globe-hint { margin-left: 4px; color: var(--muted); font-size: 9px; }
       .scene-caption {
         position: absolute;
         z-index: 3;
@@ -218,7 +184,7 @@
         display: grid;
         flex: 0 0 21px;
         place-items: center;
-        border: 1px solid rgba(220, 236, 220, .2);
+        border: 1px solid #41463f;
         border-radius: 50%;
         font-size: 9px;
       }
@@ -261,7 +227,7 @@
       .primary:hover { background: #d8ff88; transform: translateY(-1px); }
       .primary svg { width: 14px; height: 14px; }
       .secondary { border-color: var(--line); background: transparent; color: var(--ink); }
-      .secondary:hover { border-color: rgba(200, 243, 106, .6); color: var(--lime); }
+      .secondary:hover { border-color: var(--lime); color: var(--lime); }
       .text-button {
         margin-left: 14px;
         padding: 8px 0;
@@ -282,13 +248,13 @@
         padding: 12px 13px;
         border: 1px solid var(--line);
         border-radius: 6px;
-        background: rgba(255,255,255,.015);
+        background: #1d211d;
         color: var(--ink);
         cursor: pointer;
         text-align: left;
         transition: border-color .2s, background .2s;
       }
-      .city-option:hover, .city-option.selected { border-color: rgba(200, 243, 106, .65); background: rgba(200, 243, 106, .06); }
+      .city-option:hover, .city-option.selected { border-color: var(--lime); background: #292d26; }
       .city-option strong { display: block; font-size: 11px; font-weight: 550; }
       .city-option span { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; }
       .city-option .city-arrow { color: var(--lime); font-size: 15px; }
@@ -306,13 +272,13 @@
         padding: 10px;
         border: 1px solid var(--line);
         border-radius: 6px;
-        background: rgba(255,255,255,.02);
+        background: #1d211d;
         color: var(--ink);
         cursor: pointer;
         text-align: left;
         transition: border-color .2s, background .2s;
       }
-      .need-card:hover, .need-card.selected { border-color: rgba(200, 243, 106, .65); background: rgba(200, 243, 106, .055); }
+      .need-card:hover, .need-card.selected { border-color: var(--lime); background: #292d26; }
       .rank {
         width: 26px;
         height: 26px;
@@ -320,7 +286,7 @@
         flex: 0 0 26px;
         place-items: center;
         border-radius: 50%;
-        background: rgba(255, 173, 121, .1);
+        background: #302923;
         color: var(--orange);
         font-size: 9px;
         font-weight: 700;
@@ -336,9 +302,9 @@
         display: none;
         margin-top: 14px;
         padding: 13px;
-        border: 1px solid rgba(200, 243, 106, .35);
+        border: 1px solid #62664f;
         border-radius: 7px;
-        background: rgba(200, 243, 106, .045);
+        background: #272b24;
         animation: enter .3s ease both;
       }
       .support-panel.open { display: block; }
@@ -367,8 +333,8 @@
       .impact-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
       .impact-top strong { font-size: 10px; font-weight: 550; }
       .impact-top span { color: var(--lime); font-size: 9px; }
-      .progress-track { height: 4px; overflow: hidden; border-radius: 4px; background: rgba(255,255,255,.1); }
-      .progress-fill { width: 12%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--mint), var(--lime)); transition: width .45s ease; }
+      .progress-track { height: 4px; overflow: hidden; border-radius: 4px; background: #373b35; }
+      .progress-fill { width: 12%; height: 100%; border-radius: inherit; background: var(--lime); transition: width .45s ease; }
       .impact-caption { display: flex; justify-content: space-between; margin-top: 7px; color: var(--muted); font-size: 9px; }
       .success-note { display: none; margin-top: 11px; color: var(--lime); font-size: 10px; line-height: 1.5; }
       .success-note.visible { display: block; }
@@ -391,9 +357,9 @@
         z-index: 10;
         max-width: calc(100vw - 48px);
         padding: 12px 16px;
-        border: 1px solid rgba(200, 243, 106, .4);
+        border: 1px solid #62664f;
         border-radius: 6px;
-        background: #14251d;
+        background: #242923;
         color: var(--lime);
         font-size: 11px;
         opacity: 0;
@@ -419,9 +385,11 @@
         h1 { font-size: clamp(34px, 9vw, 47px); }
         .intro-note { max-width: 360px; margin-top: 13px; font-size: 11px; }
         .journey { grid-template-columns: 1fr; }
-        .visual { min-height: 330px; border-right: 0; border-bottom: 1px solid var(--line); }
-        .scene { inset: 25px 20px 55px; }
-        .scene svg { max-height: 265px; }
+        .visual { min-height: 360px; border-right: 0; border-bottom: 1px solid var(--line); }
+        .globe-shell { top: 47%; width: min(67vw, 270px); }
+        .globe-controls { bottom: 69px; left: 20px; }
+        .globe-control { width: 27px; height: 27px; }
+        .globe-hint { font-size: 8px; }
         .visual-meta { top: 18px; left: 20px; }
         .scene-caption { right: 20px; bottom: 17px; left: 20px; }
         .content { min-height: 460px; padding: 24px 20px 21px; }
@@ -438,99 +406,231 @@
         .step:not(:last-child):after { margin: 0 4px; }
         .step-num { width: 19px; height: 19px; flex-basis: 19px; }
         .content { padding-right: 15px; padding-left: 15px; }
-        .visual { min-height: 295px; }
+        .visual { min-height: 340px; }
       }
       @media (prefers-reduced-motion: reduce) {
         *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       }
+
+      .shell {
+        width: 100%;
+        max-width: none;
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+      }
+      .journey {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        min-height: 100vh;
+        overflow: hidden;
+        border: 0;
+        border-radius: 0;
+        background: var(--page);
+      }
+      .visual {
+        position: relative;
+        height: 100vh;
+        min-height: 620px;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        padding: 82px 32px 126px;
+        border-right: 1px solid var(--line);
+        background: #191d19;
+      }
+      .globe-shell {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: min(100%, 68vh, 44vw, 700px);
+        height: auto;
+        aspect-ratio: 1;
+        overflow: hidden;
+        border: 1px solid #596257;
+        border-radius: 50%;
+        transform: none;
+        background: #303832;
+        touch-action: none;
+        cursor: grab;
+      }
+      .globe-shell:active { cursor: grabbing; }
+      .globe-shell canvas { width: 100%; height: 100%; display: block; border-radius: inherit; }
+      .globe-shell:after {
+        content: none;
+      }
+      .content {
+        width: 100%;
+        height: 100vh;
+        min-height: 0;
+        margin: 0;
+        padding: clamp(26px, 4vw, 58px);
+        overflow-y: auto;
+        border: 0;
+        border-radius: 0;
+        background: var(--panel);
+      }
+      .visual-meta {
+        position: absolute;
+        top: 28px;
+        left: 32px;
+        z-index: 3;
+        display: grid;
+        gap: 7px;
+      }
+      .visual-meta .eyebrow { margin: 0; color: var(--faint); }
+      .visual-meta strong { color: var(--ink); font-size: 13px; font-weight: 550; }
+      .visual-meta span { color: var(--muted); font-size: 10px; }
+      .visual .globe-controls {
+        position: absolute;
+        bottom: 86px;
+        left: 32px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .visual .scene-caption {
+        position: absolute;
+        z-index: 3;
+        right: 32px;
+        bottom: 37px;
+        left: 32px;
+      }
+      .visual-progress {
+        position: absolute;
+        z-index: 3;
+        right: 32px;
+        bottom: 20px;
+        left: 32px;
+        height: 3px;
+        overflow: hidden;
+        border-radius: 2px;
+        background: #353a34;
+      }
+      .visual-progress-fill {
+        width: 25%;
+        height: 100%;
+        background: var(--lime);
+        transition: width .45s ease;
+      }
+      .globe-control {
+        border-color: #50574d;
+        background: #242923;
+        color: var(--ink);
+      }
+      .globe-control:hover { border-color: var(--lime); color: var(--lime); }
+      .visual .globe-controls .secondary {
+        border-color: #50574d;
+        color: var(--ink);
+      }
+      .visual .globe-controls .secondary:hover { border-color: var(--lime); color: var(--lime); }
+      .panel-heading {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 12px;
+      }
+      .panel-heading .eyebrow { margin-bottom: 7px; }
+      .panel-heading h1 {
+        margin: 0;
+        font-size: clamp(22px, 3vw, 30px);
+        font-weight: 520;
+        letter-spacing: -.045em;
+      }
+      .panel-heading h1 em { color: var(--lime); font-style: normal; }
+      .panel-status {
+        padding-top: 5px;
+        color: var(--muted);
+        font-size: 10px;
+        text-align: right;
+        white-space: nowrap;
+      }
+      .panel-status strong { color: var(--lime); font-weight: 550; }
+      .scene-caption {
+        align-items: end;
+      }
+      .scene-caption strong { font-size: 14px; }
+      .scene-caption span { font-size: 10px; }
+      .scene-counter { white-space: nowrap; }
+      .globe-hint { font-size: 10px; }
+      .steps { margin-bottom: 25px; }
+      .view-copy { max-width: 640px; }
+      .city-options { max-width: 560px; }
+      .needs-list { max-width: 720px; }
+      .impact { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
+      .map-credit {
+        margin: 16px 0 0;
+        color: var(--faint);
+        font-size: 9px;
+        line-height: 1.5;
+      }
+      .map-credit a { color: var(--muted); }
+      .toast { right: 24px; bottom: 24px; }
+
+      @media (max-width: 760px) {
+        .journey { grid-template-columns: 1fr; }
+        .visual { height: 62vh; min-height: 390px; padding: 64px 20px 125px; border-right: 0; border-bottom: 1px solid var(--line); }
+        .globe-shell { width: min(76vw, calc(62vh - 160px), 390px); }
+        .visual-meta { top: 18px; left: 20px; }
+        .visual .globe-controls { bottom: 82px; left: 20px; flex-wrap: wrap; }
+        .visual .scene-caption { right: 20px; bottom: 36px; left: 20px; }
+        .visual-progress { right: 20px; bottom: 18px; left: 20px; }
+        .content { height: auto; min-height: 46vh; overflow: visible; padding: 26px 22px; }
+        .panel-heading h1 { font-size: clamp(24px, 6vw, 32px); }
+        .steps { margin-bottom: 22px; }
+        .step-label { font-size: 9px; }
+        .step:not(:last-child):after { margin-right: 7px; margin-left: 7px; }
+        .impact { margin-top: 22px; }
+      }
+      @media (max-width: 390px) {
+        .visual { height: 400px; min-height: 0; }
+        .globe-shell { width: min(64vw, calc(54vh - 80px), 300px); }
+        .content { padding: 22px 15px; }
+        .panel-heading { display: block; }
+        .panel-status { padding-top: 8px; text-align: left; }
+        .step { gap: 5px; }
+        .step-label { font-size: 8px; }
+        .step:not(:last-child):after { margin: 0 4px; }
+        .step-num { width: 19px; height: 19px; flex-basis: 19px; }
+      }
     </style>
   </head>
   <body>
-    <div class="shell">
-      <header class="topbar">
-        <a class="brand" href="#" aria-label="Goodworks home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5c0 4-2 6-6 7.5 4 1.5 6 3.5 6 7.5 0-4 2-6 6-7.5-4-1.5-6-3.5-6-7.5Z" fill="currentColor"/><circle cx="10" cy="10" r="2" fill="#c8f36a"/></svg>
-          </span>
-          <span class="brand-name">goodworks <span>/ Michigan</span></span>
-        </a>
-        <nav class="top-actions" aria-label="Main navigation">
-          <a href="#how-it-works">How it works</a>
-          <a class="impact-link" href="#impact">Your impact <span id="nav-impact">· 0</span></a>
-        </nav>
-      </header>
-
-      <main>
-        <section class="intro" aria-labelledby="page-title">
-          <div>
-            <p class="eyebrow">A little closer to home</p>
-            <h1 id="page-title">Big change starts<br>with <em>one bright spot.</em></h1>
-          </div>
-          <p class="intro-note">See what your community needs most. Then choose a way to show up that feels right for you.</p>
-        </section>
-
+    <main class="shell">
         <section class="journey" aria-label="Explore Michigan community needs">
-          <div class="visual" aria-label="Animated night map zooming into Michigan and its cities">
-            <div class="visual-meta"><span class="live-dot" aria-hidden="true"></span><span id="map-location">United States · after dark</span></div>
-            <div class="scene scene-world active" id="scene-world" aria-hidden="true">
-              <svg viewBox="0 0 600 390" role="img">
-                <path class="map-fill" d="m67 113 18-21 34-8 21-14 40 4 24-9 24 11 30-3 21 12 28-4 22 17 30-2 22 16 28-2 9 14 29 2 17 18-9 22-24 8-11 20-20 1-13 22-23 4-11 24-26 5-10 26-21 7-11-17-18-3-7-25-24-11-5-26-27-6-4-21-26-6-9-18-28 1-15-13-24 8-20-8-20 7-18-13-17 1-9-15Z"/>
-                <path class="map-line" d="m95 103 34 31 16 40 34 19 5 38 38 15 15 35m12-257 5 41 35 17 5 36 34 16 7 28 34 19m32-147-16 29 12 33-16 20 14 30-9 33 8 26m-384-47 34-3 18 19 42 5 14 21m116-108-28 21-5 30 24 20-11 20m111 15 29-8 22 7 18-12"/>
-                <g fill="#c8f36a" opacity=".8">
-                  <circle cx="128" cy="134" r="2"/><circle cx="163" cy="165" r="1.8"/><circle cx="196" cy="123" r="2"/><circle cx="234" cy="190" r="2.3"/><circle cx="277" cy="149" r="1.8"/><circle cx="301" cy="206" r="2.4"/><circle cx="341" cy="178" r="1.8"/><circle cx="369" cy="217" r="2"/><circle cx="400" cy="166" r="1.7"/><circle cx="438" cy="205" r="2"/><circle cx="462" cy="178" r="1.5"/><circle cx="195" cy="225" r="1.8"/><circle cx="322" cy="244" r="1.8"/><circle cx="382" cy="125" r="1.7"/><circle cx="247" cy="108" r="1.5"/>
-                </g>
-                <circle class="map-glow" cx="376" cy="143" r="4"/>
-                <circle cx="376" cy="143" r="12" fill="none" stroke="#c8f36a" opacity=".55"><animate attributeName="r" values="8;19;8" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".65;0;.65" dur="3s" repeatCount="indefinite"/></circle>
-                <text class="map-label" x="391" y="146">MICHIGAN</text>
-                <text class="map-small" x="244" y="331">A whole country. A million ways to help.</text>
-              </svg>
+          <div class="visual">
+            <div class="visual-meta">
+              <p class="eyebrow">Live map</p>
+              <strong id="map-location">North America · two views</strong>
+              <span>Two North Americas · drag to rotate</span>
             </div>
-            <div class="scene scene-state" id="scene-state" aria-hidden="true">
-              <svg viewBox="0 0 600 390" role="img">
-                <path class="map-fill" d="M215 66 242 71 251 85 270 87 281 103 279 119 269 132 259 144 250 167 237 180 230 171 224 155 211 148 201 131 191 119 178 112 173 98 184 88 196 88 202 74Z"/>
-                <path class="map-fill" d="m286 106 18-3 13 10-1 14 9 10-4 17-11 13-9 21-14 13-9-7 4-20-8-12 6-13-7-11 8-15Z"/>
-                <path class="map-line" d="m190 109 26 10 29-1m-34 25 36-4m-28 24 27-9m73-30-13 18 16 14m-27 4 14 11-11 12"/>
-                <circle class="city-glow" cx="295" cy="173" r="5"/>
-                <circle cx="295" cy="173" r="13" fill="none" stroke="#78d6a5"><animate attributeName="r" values="8;21;8" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0;.7" dur="2.8s" repeatCount="indefinite"/></circle>
-                <circle cx="232" cy="148" r="3" fill="#c8f36a" opacity=".78"/><circle cx="220" cy="119" r="3" fill="#c8f36a" opacity=".5"/>
-                <text class="map-label" x="314" y="175" id="state-city-label">DETROIT</text>
-                <text class="map-small" x="318" y="190">CITY LIGHTS, REAL NEEDS</text>
-                <text class="map-small" x="219" y="245">UPPER PENINSULA</text>
-                <text class="map-small" x="287" y="246">LOWER PENINSULA</text>
-                <text class="map-label" x="205" y="316">MICHIGAN</text>
-                <text class="map-small" x="269" y="316">·</text>
-                <text class="map-small" x="282" y="316">THE GREAT LAKES STATE</text>
-              </svg>
+            <div class="globe-shell" id="globe" role="img" aria-label="Interactive double-sided North America globe. Drag to rotate.">
+              <canvas id="globe-canvas" aria-hidden="true"></canvas>
             </div>
-            <div class="scene scene-city" id="scene-city" aria-hidden="true">
-              <svg viewBox="0 0 600 390" role="img">
-                <g fill="none" stroke="#315742" stroke-width="1.1">
-                  <path d="M62 112 169 89l90 25 92-20 150 31M45 171l134-18 83 21 97-25 164 30M39 234l126-31 114 28 92-32 160 21M69 298l104-39 122 22 108-35 106 30"/>
-                  <path d="m102 75 29 80-9 81 30 94m73-258-18 94 18 51-14 79m82-207 3 82-17 66 17 75m85-239-16 82 22 68-4 84m74-225-23 83 25 66-11 70"/>
-                  <path d="m78 134 427 106M91 271 487 108M150 87l296 207M201 303l185-212"/>
-                </g>
-                <g fill="#182f25" stroke="#3b604b" stroke-width="1">
-                  <path d="m102 122 57-12 22 35-58 13Z"/><path d="m196 108 49 12-5 33-50-8Z"/><path d="m283 104 48-5 13 40-57 8Z"/>
-                  <path d="m108 185 50-12 21 43-59 12Z"/><path d="m213 177 55 10-9 43-50-9Z"/><path d="m304 172 59-10 10 42-63 13Z"/>
-                  <path d="m96 248 55-16 29 37-57 19Z"/><path d="m219 241 58 2-6 41-56-9Z"/><path d="m318 235 59-11 12 38-59 17Z"/>
-                  <path d="m174 91 19-4 16 41-24 9Z"/><path d="m267 249 20 4 1 43-21-5Z"/>
-                </g>
-                <g fill="#c8f36a" opacity=".86">
-                  <circle cx="136" cy="141" r="2"/><circle cx="221" cy="128" r="1.8"/><circle cx="312" cy="123" r="2.1"/><circle cx="337" cy="188" r="2"/><circle cx="146" cy="207" r="2"/><circle cx="242" cy="206" r="2.2"/><circle cx="344" cy="248" r="1.8"/><circle cx="161" cy="267" r="2.1"/><circle cx="260" cy="265" r="1.7"/><circle cx="419" cy="193" r="2"/><circle cx="399" cy="276" r="1.8"/><circle cx="281" cy="150" r="1.8"/>
-                </g>
-                <circle class="city-glow" cx="289" cy="193" r="5"/>
-                <circle cx="289" cy="193" r="14" fill="none" stroke="#78d6a5"><animate attributeName="r" values="8;23;8" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0;.7" dur="2.6s" repeatCount="indefinite"/></circle>
-                <text class="map-label" x="307" y="196" id="city-map-label">DETROIT</text>
-                <text class="map-small" x="309" y="210">NEIGHBORHOOD BY NEIGHBORHOOD</text>
-              </svg>
+            <div class="globe-controls" role="group" aria-label="Rotate the globe">
+              <button class="globe-control" type="button" data-rotate="-18" aria-label="Rotate globe left">‹</button>
+              <button class="globe-control" type="button" data-rotate="18" aria-label="Rotate globe right">›</button>
+              <button class="secondary" type="button" id="focus-michigan">Focus Michigan</button>
+              <button class="secondary" type="button" id="playback-toggle" aria-pressed="true">Pause loop</button>
             </div>
             <div class="scene-caption">
-              <div><strong id="scene-title">A brighter night, everywhere.</strong><span id="scene-description">Every light is a place people call home.</span></div>
+              <div><strong id="scene-title">North America centered on the globe.</strong><span id="scene-description">The full journey will play on a continuous loop.</span></div>
               <span class="scene-counter" id="scene-counter">01 / 04</span>
+            </div>
+            <div class="visual-progress" role="progressbar" aria-label="Journey progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+              <div class="visual-progress-fill" id="visual-progress-fill"></div>
             </div>
           </div>
 
           <div class="content">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Goodworks · Michigan</p>
+                <h1>Find where you can <em>help.</em></h1>
+              </div>
+              <div class="panel-status">Your impact <strong id="nav-impact">· 0</strong></div>
+            </div>
             <div class="steps" aria-label="Journey progress">
               <button class="step active" data-step-link="overview" aria-current="step"><span class="step-num">01</span><span class="step-label">Start</span></button>
               <button class="step" data-step-link="state"><span class="step-num">02</span><span class="step-label">Michigan</span></button>
@@ -601,17 +701,16 @@
               <div class="impact-caption"><span id="impact-pledges">0 support paths started</span><span>of 100 to light the map</span></div>
               <p class="success-note" id="success-note" role="status">You showed up for <span id="success-need">your community</span>. Your first step is part of something bigger.</p>
             </div>
+            <p class="map-credit">North America boundaries: Natural Earth 1:110m; Michigan outline: Natural Earth 1:50m (public domain) · Community demand and impact are illustrative.</p>
           </div>
         </section>
-
-        <section class="below" id="how-it-works">
-          <div><h2>Make the big picture personal.</h2><p>Explore local priorities, choose how you want to contribute, and watch community support add up. Demand and impact figures are illustrative; choices here do not create donations or volunteer registrations.</p></div>
-          <a class="how-link" href="#page-title">Back to the beginning ↑</a>
-        </section>
-      </main>
-    </div>
+    </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <script src="vendor/d3-array.min.js"></script>
+    <script src="vendor/d3-geo.min.js"></script>
+    <script src="data/north-america.js"></script>
+    <script src="data/michigan-state.js"></script>
     <script>
       const cityData = {
         Detroit: {
@@ -650,30 +749,208 @@
       let selectedSupport = null;
       let supportCount = 0;
       let neighborsSupported = 0;
+      let globeRotation = [100, -45, 0];
+      let globeZoom = 1.1;
+      let pointerStart = null;
+      let globeAnimationFrame = 0;
+      let playbackTimer = 0;
+      let playbackIndex = 0;
+      let playbackActive = true;
       const supportedNeeds = new Set();
+      const playbackStops = [
+        { city: "Detroit", step: "overview", duration: 6500 },
+        { city: "Detroit", step: "state", duration: 6500 },
+        { city: "Detroit", step: "city", duration: 7500 },
+        { city: "Detroit", step: "needs", duration: 9000 },
+        { city: "Grand Rapids", step: "state", duration: 6500 },
+        { city: "Grand Rapids", step: "city", duration: 7500 },
+        { city: "Grand Rapids", step: "needs", duration: 9000 },
+        { city: "Lansing", step: "state", duration: 6500 },
+        { city: "Lansing", step: "city", duration: 7500 },
+        { city: "Lansing", step: "needs", duration: 9000 }
+      ];
+      const cityCoordinates = {
+        Detroit: [-83.0458, 42.3314],
+        "Grand Rapids": [-85.6681, 42.9634],
+        Lansing: [-84.5555, 42.7325]
+      };
       const $ = (selector, root = document) => root.querySelector(selector);
       const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+      const globe = $("#globe");
+      const globeCanvas = $("#globe-canvas");
+      const globeContext = globeCanvas.getContext("2d");
+      const northAmericaData = window.NATURAL_EARTH_NORTH_AMERICA;
+
+      if (!window.d3 || !northAmericaData || !window.MICHIGAN_BOUNDARY || !globeContext) {
+        $("#map-location").textContent = "Map data unavailable";
+        throw new Error("The offline globe map assets could not be loaded.");
+      }
+
+      function offsetCoordinates(coordinates) {
+        if (typeof coordinates[0] === "number") {
+          return [((coordinates[0] + 360) % 360) - 180, ...coordinates.slice(1)];
+        }
+        return coordinates.map(offsetCoordinates);
+      }
+
+      function offsetFeature(feature) {
+        return {
+          type: "Feature",
+          geometry: {
+            type: feature.geometry.type,
+            coordinates: offsetCoordinates(feature.geometry.coordinates)
+          }
+        };
+      }
+
+      const oppositeNorthAmerica = {
+        type: "FeatureCollection",
+        features: northAmericaData.features.map(offsetFeature)
+      };
+      const oppositeMichigan = offsetFeature(window.MICHIGAN_BOUNDARY);
+
+      function drawGlobe() {
+        const bounds = globeCanvas.getBoundingClientRect();
+        const size = Math.min(bounds.width, bounds.height);
+        if (!size) return;
+
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        const backingSize = Math.round(size * pixelRatio);
+        if (globeCanvas.width !== backingSize || globeCanvas.height !== backingSize) {
+          globeCanvas.width = backingSize;
+          globeCanvas.height = backingSize;
+        }
+
+        const context = globeContext;
+        const center = size / 2;
+        const radius = center - 1;
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        context.clearRect(0, 0, size, size);
+
+        context.beginPath();
+        context.arc(center, center, radius, 0, Math.PI * 2);
+        context.fillStyle = "#344039";
+        context.fill();
+
+        context.save();
+        context.beginPath();
+        context.arc(center, center, radius, 0, Math.PI * 2);
+        context.clip();
+
+        const projection = window.d3.geoOrthographic()
+          .translate([center, center])
+          .scale(radius * globeZoom)
+          .clipAngle(90)
+          .precision(.35)
+          .rotate(globeRotation);
+        const path = window.d3.geoPath(projection, context);
+
+        context.beginPath();
+        path(window.d3.geoGraticule10());
+        context.strokeStyle = "#596057";
+        context.lineWidth = Math.max(.45, size / 1100);
+        context.stroke();
+
+        context.beginPath();
+        path({
+          type: "FeatureCollection",
+          features: [...northAmericaData.features, ...oppositeNorthAmerica.features]
+        });
+        context.fillStyle = "#858a7b";
+        context.fill("evenodd");
+        context.strokeStyle = "#a0a494";
+        context.lineWidth = Math.max(.7, size / 850);
+        context.stroke();
+
+        context.beginPath();
+        path({ type: "FeatureCollection", features: [window.MICHIGAN_BOUNDARY, oppositeMichigan] });
+        context.fillStyle = "#85866a";
+        context.fill("evenodd");
+        context.strokeStyle = "#b0ad85";
+        context.lineWidth = Math.max(1.2, size / 230);
+        context.stroke();
+
+        for (const [city, coordinates] of Object.entries(cityCoordinates)) {
+          for (const point of [coordinates, offsetCoordinates(coordinates)]) {
+            const rotated = window.d3.geoRotation(globeRotation)(point);
+            const isVisible = Math.cos(rotated[1] * Math.PI / 180) * Math.cos(rotated[0] * Math.PI / 180) > 0;
+            if (!isVisible) continue;
+
+            const [x, y] = projection(point);
+            const isSelected = city === selectedCity;
+            context.beginPath();
+            context.arc(x, y, isSelected ? 4 : 2.3, 0, Math.PI * 2);
+            context.fillStyle = isSelected ? "#c1c19b" : "#a8b0a1";
+            context.fill();
+
+            if (isSelected) {
+              context.font = "600 11px Inter, system-ui, sans-serif";
+              context.textAlign = "left";
+              context.textBaseline = "middle";
+              context.fillStyle = "#dedfd6";
+              context.fillText(city.toUpperCase(), x + 10, y);
+            }
+          }
+        }
+
+        context.restore();
+      }
+
+      function focusSelectedCity() {
+        const [longitude, latitude] = cityCoordinates[selectedCity];
+        return [-longitude, -latitude, 0];
+      }
+
+      function animateGlobeTo(rotation, zoom) {
+        cancelAnimationFrame(globeAnimationFrame);
+        const startRotation = [...globeRotation];
+        const startZoom = globeZoom;
+        const rotationDelta = rotation.map((value, index) => {
+          if (index !== 0) return value - startRotation[index];
+          return ((value - startRotation[index] + 540) % 360) - 180;
+        });
+        const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850;
+        let startedAt;
+
+        function frame(time) {
+          if (startedAt === undefined) startedAt = time;
+          const progress = duration === 0 ? 1 : Math.min((time - startedAt) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          globeRotation = startRotation.map((value, index) => value + rotationDelta[index] * eased);
+          globeZoom = startZoom + (zoom - startZoom) * eased;
+          drawGlobe();
+          if (progress < 1) globeAnimationFrame = requestAnimationFrame(frame);
+        }
+
+        globeAnimationFrame = requestAnimationFrame(frame);
+      }
 
       function updateScene() {
-        const scene = currentStep === "overview" ? "world" : currentStep === "state" ? "state" : "city";
-        $$(".scene").forEach(element => element.classList.toggle("active", element.id === `scene-${scene}`));
         const sceneText = {
-          overview: ["United States · after dark", "A brighter night, everywhere.", "Every light is a place people call home.", "01 / 04"],
-          state: ["Michigan · the Great Lakes state", "Michigan is in focus.", "Three cities. Countless ways to show up.", "02 / 04"],
-          city: [`${selectedCity} · neighborhood view`, `${selectedCity}, up close.`, "Every neighborhood has a story worth showing up for.", "03 / 04"],
-          needs: [`${selectedCity} · community pulse`, `${selectedCity} needs you.`, "Local priorities, ready for your kind of help.", "04 / 04"]
+          overview: ["North America centered on the globe.", "Rotate the sphere to view its second North America.", "01 / 04"],
+          state: ["Michigan is in focus.", "Three cities. Countless ways to show up.", "02 / 04"],
+          city: [`${selectedCity}, up close.`, "Every neighborhood has a story worth showing up for.", "03 / 04"],
+          needs: [`${selectedCity} needs you.`, "Local priorities, ready for your kind of help.", "04 / 04"]
         }[currentStep];
-        $("#map-location").textContent = sceneText[0];
-        $("#scene-title").textContent = sceneText[1];
-        $("#scene-description").textContent = sceneText[2];
-        $("#scene-counter").textContent = sceneText[3];
-        $("#state-city-label").textContent = selectedCity.toUpperCase();
-        $("#city-map-label").textContent = selectedCity.toUpperCase();
+        $("#scene-title").textContent = sceneText[0];
+        $("#scene-description").textContent = sceneText[1];
+        $("#scene-counter").textContent = sceneText[2];
+        const locationLabel = currentStep === "overview"
+          ? "North America · two views"
+          : currentStep === "state" ? "Michigan · the Great Lakes state" : `${selectedCity} · Michigan`;
+        $("#map-location").textContent = locationLabel;
+        globe.setAttribute("aria-label", `Accurate double-sided North America globe focused on ${locationLabel}. Drag to rotate.`);
+        const progressValue = stepOrder.indexOf(currentStep) + 1;
+        $("#visual-progress-fill").style.width = `${progressValue * 25}%`;
+        $(".visual-progress").setAttribute("aria-valuenow", progressValue);
+        drawGlobe();
       }
 
       function setStep(step) {
         if (!stepOrder.includes(step)) return;
         currentStep = step;
+        const zoom = { overview: 1.1, state: 2.7, city: 4.8, needs: 5.8 }[step];
+        animateGlobeTo(step === "overview" ? [100, -45, 0] : focusSelectedCity(), zoom);
         $$(".view").forEach(view => view.classList.toggle("active", view.id === `view-${step}`));
         $$(".step").forEach((button, index) => {
           const targetIndex = stepOrder.indexOf(step);
@@ -704,6 +981,10 @@
         selectedNeed = null;
         selectedSupport = null;
         $("#support-panel").classList.remove("open");
+        if (currentStep !== "overview") {
+          const zoom = { state: 3.4, city: 5.2, needs: 6.2 }[currentStep];
+          animateGlobeTo(focusSelectedCity(), zoom);
+        }
         updateScene();
         if (currentStep === "needs") renderNeeds();
       }
@@ -748,20 +1029,98 @@
         toastTimer = setTimeout(() => toast.classList.remove("visible"), 3200);
       }
 
-      $$("[data-go]").forEach(button => button.addEventListener("click", () => setStep(button.dataset.go)));
+      function updatePlaybackButton() {
+        const button = $("#playback-toggle");
+        button.textContent = playbackActive ? "Pause loop" : "Play loop";
+        button.setAttribute("aria-pressed", String(playbackActive));
+      }
+
+      function scheduleNextPlaybackStop() {
+        clearTimeout(playbackTimer);
+        if (!playbackActive) return;
+        playbackTimer = setTimeout(() => {
+          playbackIndex = (playbackIndex + 1) % playbackStops.length;
+          const stop = playbackStops[playbackIndex];
+          if (selectedCity !== stop.city) setCity(stop.city);
+          setStep(stop.step);
+          scheduleNextPlaybackStop();
+        }, playbackStops[playbackIndex].duration);
+      }
+
+      function pausePlayback() {
+        playbackActive = false;
+        clearTimeout(playbackTimer);
+        updatePlaybackButton();
+      }
+
+      function resumePlayback() {
+        playbackActive = true;
+        updatePlaybackButton();
+        scheduleNextPlaybackStop();
+      }
+
+      $("#playback-toggle").addEventListener("click", () => {
+        if (playbackActive) pausePlayback();
+        else resumePlayback();
+      });
+
+      $$("[data-go]").forEach(button => button.addEventListener("click", () => {
+        pausePlayback();
+        setStep(button.dataset.go);
+      }));
       $$(".step").forEach(button => button.addEventListener("click", () => {
+        pausePlayback();
         const target = button.dataset.stepLink;
         if (stepOrder.indexOf(target) <= stepOrder.indexOf(currentStep)) setStep(target);
       }));
-      $$(".city-option").forEach(button => button.addEventListener("click", () => setCity(button.dataset.city)));
+      $$(".city-option").forEach(button => button.addEventListener("click", () => {
+        pausePlayback();
+        setCity(button.dataset.city);
+      }));
+      $$(".globe-control").forEach(button => button.addEventListener("click", () => {
+        pausePlayback();
+        if (button.dataset.rotate) {
+          cancelAnimationFrame(globeAnimationFrame);
+          globeRotation[0] = ((globeRotation[0] + Number(button.dataset.rotate) + 180) % 360 + 360) % 360 - 180;
+          drawGlobe();
+        }
+      }));
+      $("#focus-michigan").addEventListener("click", () => {
+        pausePlayback();
+        if (currentStep === "overview") {
+          setStep("state");
+          return;
+        }
+        animateGlobeTo(focusSelectedCity(), globeZoom);
+      });
+      globe.addEventListener("pointerdown", event => {
+        pausePlayback();
+        cancelAnimationFrame(globeAnimationFrame);
+        pointerStart = { x: event.clientX, y: event.clientY, rotation: [...globeRotation] };
+        globe.setPointerCapture(event.pointerId);
+      });
+      globe.addEventListener("pointermove", event => {
+        if (!pointerStart) return;
+        const degreesPerPixel = 180 / globe.getBoundingClientRect().width;
+        globeRotation[0] = ((pointerStart.rotation[0] + (event.clientX - pointerStart.x) * degreesPerPixel + 180) % 360 + 360) % 360 - 180;
+        globeRotation[1] = Math.max(-85, Math.min(85, pointerStart.rotation[1] - (event.clientY - pointerStart.y) * degreesPerPixel));
+        drawGlobe();
+      });
+      globe.addEventListener("pointerup", () => { pointerStart = null; });
+      globe.addEventListener("pointercancel", () => { pointerStart = null; });
       $$(".support-option").forEach(button => button.addEventListener("click", () => {
+        pausePlayback();
         selectedSupport = button.dataset.support;
         $$(".support-option").forEach(option => option.classList.toggle("selected", option === button));
         $("#support-caption").textContent = `${selectedSupport} · your choice, your impact.`;
         $("#support-submit").disabled = false;
       }));
-      $("#close-support").addEventListener("click", () => $("#support-panel").classList.remove("open"));
+      $("#close-support").addEventListener("click", () => {
+        pausePlayback();
+        $("#support-panel").classList.remove("open");
+      });
       $("#support-submit").addEventListener("click", () => {
+        pausePlayback();
         if (!selectedNeed || !selectedSupport) return;
         const need = cityData[selectedCity].needs.find(item => item.name === selectedNeed);
         const key = `${selectedCity}:${selectedNeed}`;
@@ -777,9 +1136,12 @@
         showToast(`${selectedSupport} selected for ${need.category.toLowerCase()}. Your support path is on the map.`);
       });
 
+      window.addEventListener("resize", drawGlobe);
       renderNeeds();
       updateScene();
       updateImpact();
+      updatePlaybackButton();
+      scheduleNextPlaybackStop();
     </script>
   </body>
 </html>
